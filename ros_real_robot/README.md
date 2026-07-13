@@ -22,6 +22,7 @@ ros_real_robot/
 ├── slam_params.yaml          # slam_toolbox config (provides map→base_footprint ground truth)
 ├── requirements_ros.txt      # Python deps
 ├── ROS2_HUMBLE_TURTLEBOT3_REFERENCE.md  # TurtleBot3 / ROS 2 Humble command reference
+├── docs/                     # aruco_detection_terminais-3.pdf — ArUco terminal-command guide
 └── results/                  # (gitignored) output dir: ekf_slam_run.npz, *.png
 ```
 
@@ -69,7 +70,7 @@ The experimental rosbags are **not** tracked in git — keep them locally and po
 
 A typical raw-camera run (e.g. the ~5.7 min TurtleBot3 elevator recording) carries topics
 `/image_raw/compressed`, `/camera_info`, `/odom`, `/scan`, `/tf`, `/tf_static` — i.e. **raw camera,
-no baked `/aruco_detections`**, so the ArUco detector runs live.
+no baked `/aruco_detections`**, so the ArUco detector runs live (see `docs/aruco_detection_terminais-3.pdf`).
 
 Install once: `sudo apt install ros-humble-aruco-opencv ros-humble-image-transport \
 ros-humble-image-transport-plugins ros-humble-slam-toolbox`.
