@@ -1,19 +1,15 @@
 """
 Public API for the evaluation package.
 
-Exposes the three functions used by the main simulation runner:
+    procrustes_align : aligns the EKF landmark map to the ground-truth map via
+                       a similarity transform (Umeyama), removing the arbitrary
+                       offset between the odometry frame and the map frame.
 
-    procrustes_align : aligns EKF landmark estimates to ground truth via
-                       Procrustes analysis (removes the arbitrary offset
-                       introduced by the robot's starting reference frame).
-
-    compute_rmse     : computes per-landmark and overall RMSE after alignment.
-
-    evaluate         : convenience wrapper that runs both steps and prints
-                       a formatted summary to stdout.
+    compute_rmse     : per-landmark and overall RMSE between two matched,
+                       same-frame landmark sets.
 """
 
 from .procrustes import procrustes_align
-from .metrics    import compute_rmse, evaluate
+from .metrics    import compute_rmse
 
-__all__ = ["procrustes_align", "compute_rmse", "evaluate"]
+__all__ = ["procrustes_align", "compute_rmse"]
