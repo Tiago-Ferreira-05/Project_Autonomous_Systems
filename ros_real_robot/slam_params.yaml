@@ -1,0 +1,11 @@
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+    scan_topic: /scan
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    laser_frame: base_scan
+    mode: mapping
+    tf_buffer_duration: 30.0
+    use_multithread: true

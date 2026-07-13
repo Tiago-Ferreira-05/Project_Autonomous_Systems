@@ -1,16 +1,25 @@
-# Virtual environment
+# Virtual environments
 ekf_slam_sim_venv/
+*venv*/
 
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
 
-# Results
+# Results / run outputs
 results/
+*.npz
+
+# Rosbags (kept locally, too large for git)
+bags/
+*.db3
 
 # Plots
 *.png
+
+# Local context dumps
+full_project_context.txt
 
 # Editor/OS
 .vscode/
