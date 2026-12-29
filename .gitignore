@@ -15,8 +15,9 @@ results/
 bags/
 *.db3
 
-# Plots
+# Plots (figures used by the README are kept)
 *.png
+!docs/*.png
 
 # Local context dumps
 full_project_context.txt

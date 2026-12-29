@@ -1,7 +1,7 @@
 # EKF-SLAM — Simulation Version
 
-A self-contained **synthetic simulator** for the same range–bearing EKF-SLAM algorithm used in
-the real-robot version — no ROS, no hardware, no rosbags. It generates a ground-truth world,
+Part of our [EKF-SLAM course project](../README.md). A self-contained **synthetic simulator** for
+range–bearing EKF-SLAM that needs no ROS, hardware or rosbags. It generates a ground-truth world,
 drives a robot along a path with noisy odometry and noisy landmark observations, and runs the
 EKF live, then evaluates the resulting map.
 
@@ -12,8 +12,7 @@ mapping and localisation error can be measured directly.
 
 - **Simulates** noisy velocity odometry and range–bearing observations of point landmarks
   within a configurable field of view.
-- **Runs the shared EKF core** (`ekf_core/`) — predict / landmark initialisation / update — the
-  same engine as the real-robot version.
+- **Runs the EKF** (`ekf_core/`): predict, landmark initialisation and update.
 - **Animates** the run live (EKF path, estimated landmarks with covariance ellipses, ground
   truth) and saves a final summary figure.
 - **Evaluates** the final landmark map against ground truth with **Procrustes/Umeyama
@@ -26,7 +25,7 @@ simulation_version/
 ├── run_simulation.py      # entry point: simulate → EKF → animate → evaluate
 ├── config.py              # all parameters (noise, FOV, map, animation, output)
 ├── simulation/            # environment + noisy odometry/observation generators
-├── ekf_core/              # EKF engine (shared with the real-robot version)
+├── ekf_core/              # EKF engine
 ├── evaluation/            # Procrustes alignment + RMSE metrics
 └── visualization/         # live animation and final plot (incl. alignment subplot)
 ```
@@ -43,6 +42,7 @@ The run produces a live animation, a final summary plot, and a printed Procruste
 
 ## Relation to the real-robot version
 
-The `ekf_core/` and `evaluation/` packages are deliberately decoupled from the data source.
-The real-robot version (`../ros_real_robot/`) swaps the simulated odometry/observation steps for
-ROS 2 topic callbacks producing the same data formats — the filter and evaluation are identical.
+`ekf_core/` is decoupled from the data source, so [`ros_real_robot/`](../ros_real_robot/) replaces
+the simulated odometry and observations with ROS 2 topics in the same format. Its filter also adds
+three things that this one does not have: motion noise that depends on the movement, a Mahalanobis
+outlier gate, and the Joseph-form covariance update.

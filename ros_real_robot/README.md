@@ -1,6 +1,6 @@
 # EKF-SLAM — Real-Robot (ROS 2) Version
 
-Range–bearing EKF-SLAM on a **TurtleBot3 Waffle Pi** (ROS 2 Humble). The robot localises
+Part of our [EKF-SLAM course project](../README.md). Range–bearing EKF-SLAM on a **TurtleBot3 Waffle Pi** (ROS 2 Humble). The robot localises
 itself and maps **ArUco markers** from a monocular camera while fusing wheel odometry. Runs
 offline from recorded rosbags and compares the estimate against a `slam_toolbox` lidar-SLAM
 reference (ground truth).
