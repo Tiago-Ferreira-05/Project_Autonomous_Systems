@@ -39,10 +39,10 @@ import numpy as np
 #   Values below are empirically calibrated for the TurtleBot3 Waffle Pi.
 #   Re-calibrate from a straight-line rosbag run if drift is excessive.
 
-ALPHA1 = 2.25e-04   # rotation    noise from rotation
-ALPHA2 = 1.06e-03   # rotation    noise from translation
-ALPHA3 = 3.81e-04   # translation noise from translation
-ALPHA4 = 8.51e-09   # translation noise from rotation
+ALPHA1 = 4.25e-03   # rotation    noise from rotation
+ALPHA2 = 1.06e-02   # rotation    noise from translation
+ALPHA3 = 3.81e-03   # translation noise from translation
+ALPHA4 = 8.51e-06   # translation noise from rotation
 
 
 # =============================================================================
