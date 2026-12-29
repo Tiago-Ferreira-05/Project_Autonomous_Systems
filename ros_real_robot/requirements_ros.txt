@@ -3,8 +3,7 @@
 #
 # ROS 2 packages (rclpy, nav_msgs, aruco_opencv_msgs) are NOT listed here.
 # They are installed system-wide by ROS 2 Humble at /opt/ros/humble/ and
-# are made available to the venv by sourcing ROS before activation
-# (see setup_venv_ros.sh for the correct activation sequence).
+# are made available to the venv by sourcing ROS before activation.
 #
 # Install pip deps with:
 #   source /opt/ros/humble/setup.bash
@@ -13,3 +12,4 @@
 
 numpy>=1.26
 matplotlib>=3.8
+scipy
