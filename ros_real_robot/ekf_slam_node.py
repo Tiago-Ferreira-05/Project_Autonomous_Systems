@@ -158,6 +158,7 @@ class EkfSlamNode(Node):
         # ------------------------------------------------------------------
         # Offline-tuning recording buffers
         # ------------------------------------------------------------------
+        self._init_pose = np.zeros(3)   # first odometry pose [x, y, theta]
         self._odom_controls: list = []
         self._aruco_log: list = []
 
@@ -270,6 +271,7 @@ class EkfSlamNode(Node):
             self._mu[0] = x0
             self._mu[1] = y0
             self._mu[2] = theta0
+            self._init_pose = self._mu[:3].copy()
 
             return
 
@@ -823,7 +825,7 @@ class EkfSlamNode(Node):
             aruco_log                   = aruco_log_arr,
             mu_final                    = self._mu,
             landmark_map                = lm_map_arr,
-            init_pose                   = self._mu[:3].copy(),
+            init_pose                   = self._init_pose,
             ekf_slam_landmarks          = ekf_slam_landmarks_arr,
             slam_toolbox_landmarks      = slam_toolbox_landmarks_arr,
             ekf_slam_landmark_ids       = ekf_slam_landmark_ids_arr,

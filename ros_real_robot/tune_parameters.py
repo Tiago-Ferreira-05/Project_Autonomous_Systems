@@ -202,7 +202,7 @@ def replay_ekf(
         # Initialise EKF state
         # ----------------------------------------------------------------
         mu           = np.array(init_pose, dtype=float)
-        Sigma        = np.diag([0.01, 0.01, np.deg2rad(5.0) ** 2])
+        Sigma        = np.zeros((3, 3))   # the node starts with no pose uncertainty
         landmark_map = {}
 
         # Build a fast lookup: odom_step_idx → list of obs batches.
@@ -210,7 +210,8 @@ def replay_ekf(
         # use a dict-of-lists for robustness.
         aruco_index: dict[int, list] = {}
         for step_idx, obs_list in aruco_log:
-            aruco_index.setdefault(step_idx, []).append(obs_list)
+            # step_idx counts the odometry steps already applied by the node.
+            aruco_index.setdefault(max(step_idx - 1, 0), []).append(obs_list)
 
         T        = len(odom_controls)
         ekf_path = np.empty((T, 2), dtype=float)
@@ -227,7 +228,6 @@ def replay_ekf(
                 mu    = mu,
                 Sigma = Sigma,
                 u     = u,
-                R     = None,   # compute_R() uses patched cfg.ALPHA* values
             )
 
             # --- Correction (if any ArUco batch arrived at this step) ---

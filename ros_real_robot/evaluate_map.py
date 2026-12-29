@@ -134,7 +134,7 @@ def plot_alignment(X_gt, Y_raw, Y_aligned, ids, rmse_raw, rmse_aligned):
     # Shared axis limits so the two panels are directly comparable.
     all_x = np.concatenate([X_gt[:, 0], Y_raw[:, 0], Y_aligned[:, 0]])
     all_y = np.concatenate([X_gt[:, 1], Y_raw[:, 1], Y_aligned[:, 1]])
-    pad = max(all_x.ptp(), all_y.ptp()) * 0.10 + 0.2
+    pad = max(np.ptp(all_x), np.ptp(all_y)) * 0.10 + 0.2
     for ax in axes:
         ax.set_xlim(all_x.min() - pad, all_x.max() + pad)
         ax.set_ylim(all_y.min() - pad, all_y.max() + pad)
